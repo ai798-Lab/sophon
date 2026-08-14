@@ -167,35 +167,23 @@ E-journey-11_paywall-hit-frame.png
 
 ### 3.3 交付前机械对账
 
-不靠眼睛检查。把下面这段粘进终端跑,它做三件事:
-报告里引用了但索引里不存在的编号（编造）· 索引里存在但报告没用上的证据（白抓了,提示可删）· `[推测]` 占比。
+**一条命令，在 `teardown-<domain>/` 下跑：**
 
 ```bash
-python3 - <<'PY'
-import json, re, sys, pathlib
-root = pathlib.Path(".")                      # 在 teardown-<domain>/ 下运行
-report = (root / "report.md").read_text(encoding="utf-8")
-index  = json.loads((root / "evidence/index.json").read_text(encoding="utf-8"))
-
-known = {e["id"] for e in index}
-cited = set(re.findall(r"E-(?:static|journey|pricing|network)-\d{2}", report))
-claims = len(re.findall(r"\[(?:E-|推测)", report))
-guesses = len(re.findall(r"\[推测", report))
-
-ghost = sorted(cited - known)
-unused = sorted(known - cited)
-ratio = guesses / claims if claims else 0
-
-print(f"结论总数 {claims} · 推测 {guesses} · 占比 {ratio:.0%}")
-if ghost:  print("编造编号（报告引用但索引没有）:", ghost)
-if unused: print("未被引用的证据:", unused)
-if ghost or ratio > 0.20:
-    print("不合格,不许交付"); sys.exit(1)
-print("对账通过")
-PY
+python3 ~/.claude/skills/sophon/scripts/preflight.py [报告文件名]
 ```
 
-再跑一遍全局的破折号与斜体自检（pattern 见全局 CLAUDE.md）,计数为 0 才交付。
+九项确定性检查，全部不需要模型判断：证据编号对账 · 推断占比 · 必需产物是否存在 ·
+报告骨架小节是否齐 · 窄分类必填字段 · 数字自洽（构成求和是否等于声明总数）·
+Psych 单帧是否越界 · 抄改清单是否三栏 · 破折号与斜体计数。另含 GEO 交接闸的触发检查。
+
+退出码 0 才许交付，非 0 会逐条打印不合格项。
+
+**这段历史值得记着**：上一版把这段检查写成文档里的一段内联代码，它读 `evidence/index.json`，
+而实际流程写出来的是 `index.md`，所以这道闸从来没跑起来过；它数的又是 `[推测`，
+而报告里写的是 `[推断]`，占比恒为 0。首跑交付时自称三道闸全过，实际只过了破折号那一道。
+**一个跑不起来的闸等于没有闸，而它恰好是最便宜的那道。**所以现在它是文件不是文档，
+改脚本比改文档更容易被验证。
 
 ---
 
@@ -350,7 +338,19 @@ Baymard 靠人类审计员逐条对照。我们的低成本版本:
 
 ### 5.5 追问:它在赌什么
 
-变更表出完,逐条过这几问。这一步是 diff 的价值所在,只列变化不追问等于白跑。
+**先归轴，再追问（2026-08-14 首跑后补入）。**变更表现在只回答「变了什么」，
+一堆变化平铺在一起看不出方向。每条变化先归到三根轴之一，再问为什么：
+
+| 轴 | 这条变化是得地还是失地 |
+|---|---|
+| 解决方案质量 | 功能 · 产出质量 · 可靠性上，它相对上一次是往前还是往后 |
+| 分发覆盖 | 新渠道 · 新入口 · 新语言 · 新集成，是在扩面还是在收缩 |
+| 定价 | 价格 · 档位 · 额度 · 免费档，是在往上收还是往下让 |
+
+三轴同时得地 = 它在加速，你的窗口在关；只在定价轴动作 = 通常是增长卡住了在挤现有用户；
+只在分发轴动作 = 产品侧没东西可发了。**一次 diff 只报变化不报方向，等于把判断留给了读者。**
+
+归轴之后，逐条过这几问。这一步是 diff 的价值所在,只列变化不追问等于白跑。
 
 - 涨价:它赌现有用户不流失。说明留存数据好,还是说明在主动筛掉低价值用户?
 - 加档位:说明原来的分层没分动。是 ARPU 卡住,还是新增了一类买家?
