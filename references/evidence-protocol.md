@@ -170,7 +170,7 @@ E-journey-11_paywall-hit-frame.png
 **一条命令，在 `teardown-<domain>/` 下跑：**
 
 ```bash
-python3 ~/.claude/skills/sophon/scripts/preflight.py [报告文件名]
+python3 <本 skill 目录>/scripts/preflight.py [报告文件名]
 ```
 
 九项确定性检查，全部不需要模型判断：证据编号对账 · 推断占比 · 必需产物是否存在 ·

@@ -2,7 +2,7 @@
 
 > 智子展开，无所遁形。
 >
-> 一个把产品拆到骨头缝里的 Claude Code skill。给它一个 URL，它还你一份每条结论都挂得上证据的拆解报告。
+> 一个把产品拆到骨头缝里的 Agent Skill。给它一个 URL，它还你一份每条结论都挂得上证据的拆解报告。
 
 市面上的 teardown 工具都停在门口：抓落地页、抄定价表、看看 sitemap。
 **Sophon 能进去**。登录态、onboarding、免费额度用尽时弹出的那道 gate、
@@ -112,15 +112,22 @@ gate 在第几步弹出、硬墙还是软墙、话术走恐惧诉求还是价值
 
 ### 安装
 
+这是一个 **Agent Skill**，不绑定某一个客户端。把整个目录放进你的 agent 读取 skills 的位置即可：
+
 ```bash
-git clone https://github.com/ai798-Lab/sophon.git ~/.claude/skills/sophon
+# 通用做法：克隆到你的 skills 目录
+git clone https://github.com/ai798-Lab/sophon.git <你的 skills 目录>/sophon
 ```
 
-或者手动把整个目录放到 `~/.claude/skills/sophon/`。Codex 用户放到对应的 skills 目录。
+常见位置：`~/.claude/skills/sophon/`（Claude Code）· `~/.codex/skills/sophon/`（Codex）·
+其他 agent 按各自文档放到对应目录。skill 本体是纯 Markdown 加两个 Python 脚本，没有客户端专有依赖。
+
+**对能力的唯一要求**：能读写本地文件、能跑 `python3`、能联网抓页面。
+浏览器能力是可选的，有则档次高，没有会自动降级并在报告里写清楚（见下方三档深度）。
 
 ### 触发
 
-对 Claude Code 说人话即可：
+对你的 agent 说人话即可：
 
 ```
 深度拆解 https://example.com

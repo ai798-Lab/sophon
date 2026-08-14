@@ -46,6 +46,9 @@ Tier 5 环境下 standard 无法达成,直接告诉用户并降到 quick,不要�
 
 ---
 
+> **路径说明**:下文命令里的 `<本 skill 目录>` 指这个 skill 被安装到的位置,
+> 例如 `~/.claude/skills/sophon` 或 `~/.codex/skills/sophon`。本 skill 不绑定客户端。
+
 ## 工作流(七阶段,顺序执行)
 
 ### 阶段 0 · 能力探测与合规预检
@@ -64,7 +67,7 @@ Tier 5 环境下 standard 无法达成,直接告诉用户并降到 quick,不要�
 ### 阶段 1 · 静态采集
 
 ```bash
-python3 ~/.claude/skills/sophon/scripts/fetch_site.py <url> [输出目录]
+python3 <本 skill 目录>/scripts/fetch_site.py <url> [输出目录]
 ```
 
 不指定输出目录时默认 `./teardown-<domain>/raw/`。产物:首页与常见路径 HTML、robots.txt、
@@ -129,7 +132,7 @@ Psych 曲线按 4.1 的评分参照表打分,塌陷点由 4.3 的规则产出,�
 先跑确定性脚本,再做需要判断的部分:
 
 ```bash
-python3 ~/.claude/skills/sophon/scripts/analyze_pricing.py <定价页URL或本地html> [--out out.json]
+python3 <本 skill 目录>/scripts/analyze_pricing.py <定价页URL或本地html> [--out out.json]
 ```
 
 脚本给的是硬事实:金额与币种 · 计费周期 · 档位数与档位名 · 默认周期猜测 ·
