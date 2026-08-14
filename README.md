@@ -236,6 +236,35 @@ Tier 1（连真实浏览器）和 Tier 5（只有 WebFetch）拿到的东西完�
 
 ---
 
+## 借了什么，没借什么
+
+调研过 gstack（Gary Tan 现役开源）· lenny-skills v2 · aso-audit-mcp · geo-optimizer-skill ·
+inference-sh 的 competitor-teardown · landingpage-cro-audit-kit 之后，
+**只把能变成本框架里一个字段、一条规则或一张表的东西搬了进来，其余明确不搬。**
+整套框架照搬进来，得到的是两套互相打架的枚举和一堆填不出的空格。
+
+| 借了 | 借成什么形状 | 出处 |
+|---|---|---|
+| 护城河判定 | 7 Powers 七力窄分类 + accrual_asset 与 exit_cost 两字段 + 一条 rubric 硬规则 | Hamilton Helmer · lenny-skills |
+| Can't vs Won't | 护城河耐久性的两问 | lenny-skills v2 competitive-strategy |
+| 快照 diff 的方向 | 变化先归三轴（解决方案质量 · 分发覆盖 · 定价）再追问 | 同上的 Chess Move |
+| 结论五问的成色 | 每问指定必须挂到的证据类型，挂不上写证据不足 | gstack office-hours 的逼问纪律 |
+| 评分锚 | 不满分必须写出「这个产品的满分长什么样」；量尺首次就打满要报失效 | gstack plan-devex-review |
+| agent 可调用性 | 轴二加第五维，四个检查项 | aso-audit-mcp 的可读与可用之分 |
+| GEO 交接闸 | 命中判据就必须跑第三方版图与 AI 可见度实测，或明写交接 | geo-teardown 八维 · geo-optimizer-skill |
+| 抄改清单第三栏与 castle / shack | 前提条件必填，shack 不得当护城河依据 | Helmer 的可模仿性判据 |
+| AI 依赖侧写 | model_delta_direction · failure_cost · feedback_capture 三字段 | lenny-skills 的 ai-product-strategy 语料 |
+| 试用六档谱系 | 补 premium sampling 与 reverse trial 两档 | pricing-strategy 语料（Albert Cheng · Lauryn Isford） |
+
+| 没借 | 为什么 |
+|---|---|
+| gstack 的六道 office-hours 逼问全套 | 那是对话式设计，一问一停靠人在现场；本 skill 批量产出报告，硬搬会把报告变成问卷。只取它的纪律，不取它的形式 |
+| ASO 的六柱 34 信号 | DNS-AID · x402 · agent cards 这类尚未成为事实标准的信号，对绝大多数目标是空格，且权重带 agent 支付叙事偏向。只取「可读与可用是两件事」这一点 |
+| competitive-strategy 的护城河七项 | 与 7 Powers 语义重叠。同一件事有两套枚举，等于没有枚举 |
+| 四模式（扩张 / 选择性扩张 / 守范围 / 收缩） | 那是给「自己要动手改的计划」设计的，主语是我方处境；本 skill 拆的是别人的产品，这层已由抄改清单第三栏承载 |
+| ICE 打分 | Impact 在拆解语境里是猜测，会造出一堆看着精确其实是编的数字，与「证据不许编」的底线冲突 |
+| 47 条可引用性方法的效应量 | 来自论文，不是对被拆产品的实测，写进报告会被当成该产品的收益 |
+
 ## 参考与致谢
 
 框架里吸收的外部方法论，都是实战派而非学院派：
